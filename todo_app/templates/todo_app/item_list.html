@@ -1,0 +1,44 @@
+
+{% extends "todo_app/base.html" %}
+
+{% block title %}{{ todo_list.title }}{% endblock %}
+
+{% block content %}
+
+<h2>{{ todo_list.title }}</h2>
+
+<a href="{% url 'item-create' list_id=todo_list.pk %}"
+   class="button">
+    Add New Item
+</a>
+
+{% for item in items %}
+    <div class="item">
+        <h3>{{ item.title }}</h3>
+
+        <p>{{ item.description|default:"No description" }}</p>
+
+        <p>
+            <strong>Created:</strong> {{ item.created_date }}
+        </p>
+
+        <p>
+            <strong>Due date:</strong> {{ item.due_date }}
+        </p>
+
+        <a href="{{ item.get_absolute_url }}" class="button">
+            Edit
+        </a>
+
+        <a href="{% url 'item-delete' list_id=todo_list.pk item_id=item.pk %}"
+           class="button danger">
+            Delete
+        </a>
+    </div>
+{% empty %}
+    <p>No items in this list yet.</p>
+{% endfor %}
+
+<a href="{% url 'lists' %}">Back to all lists</a>
+
+{% endblock %}
